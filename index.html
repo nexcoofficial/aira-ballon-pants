@@ -302,7 +302,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:22px 0 90px}
   }
   /* jumlah awal 1 supaya total tidak Rp0 */
   var n=0,iv=setInterval(function(){n++;var f=Q('.ooef form');var q=f&&Q('.oo-combination',f),p=f&&Q('.oo-variation-qty-plus',f);
-    if(q&&p){if((+q.value||0)===0)p.click();clearInterval(iv)}else if(n>60)clearInterval(iv)},500);
+    if(q&&p){if((+q.value||0)===0){var y=window.scrollY;p.click();var a=document.activeElement;if(a&&a.blur)a.blur();window.scrollTo(0,y);setTimeout(function(){window.scrollTo(0,y)},60)}clearInterval(iv)}else if(n>60)clearInterval(iv)},500);
 
   function order(){
     var miss=[];if(!co)miss.push('warna');if(!sz)miss.push('ukuran');
